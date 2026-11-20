@@ -8,11 +8,11 @@ This fork requires building from source. No binary releases will be provided.
 
 ## Branches
 
-| Branch | Description | Update Cadence |
-| --- | --- | --- |
-| [master](https://github.com/z3rostr1fe/obs-studio/tree/master) | A mirror copy of the obs-studio/master branch. For tracking. | When development calls for it. |
-| [develop](https://github.com/z3rostr1fe/obs-studio/tree/develop) | The patched version of obs-studio/master branch. For testing. | When development calls for it. |
-| [stable](https://github.com/z3rostr1fe/obs-studio/tree/stable) | The patched version of obs-studio/release branch. For daily use. | Regular cadence with obs-studio/release updates. |
+| Branch | Description | Usage | Update Cadence |
+| --- | --- | --- | --- |
+| [master](https://github.com/z3rostr1fe/obs-studio/tree/master) | A mirror copy of the obs-studio/master branch. | For tracking. | When development calls for it. |
+| [develop](https://github.com/z3rostr1fe/obs-studio/tree/develop) | The patched version of obs-studio/master branch. | For testing. | When development calls for it. |
+| [stable](https://github.com/z3rostr1fe/obs-studio/tree/stable) | The patched version of obs-studio/release branch. | For daily use. | Regular cadence with obs-studio/release updates. |
 
 ## Patches
 
