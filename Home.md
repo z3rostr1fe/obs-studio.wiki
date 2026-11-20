@@ -20,4 +20,5 @@ This fork is currently being used as a personal patched version of **OBS Studio*
 ## External Patches
 
 | Branch | Commit |
+| --- | --- |
 | Shakes4cc:fix/amd-av1-cbr-filler-data | obs-ffmpeg: Fix AMD AV1 CBR filler data bug |
