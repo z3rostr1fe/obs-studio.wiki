@@ -1,8 +1,8 @@
-# Introduction
+## Introduction
 
 This fork is currently being used as a personal patched version of **OBS Studio** that will work for the **ROG Xbox Ally X**.
 
-# Branches
+## Branches
 
 | Branch | Description | Update Cadence |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ This fork is currently being used as a personal patched version of **OBS Studio*
 | develop | The patched version of obs-studio/master branch. | When development calls for it. |
 | stable | The patched version of obs-studio/release branch. | Regular cadence with obs-studio/release updates. |
 
-# Patches
+## Patches
 
 | Branch | Description |
 | --- | --- |
