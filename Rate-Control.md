@@ -1,6 +1,8 @@
 ## Premise
 
-In the AMF specification, HQCBR, HQVBR, and QVBR rate controls required PreAnalysis to be enabled. However, there is also the rate-controlled preanalysis called PreEncode. In addition, OBS Studio does not currently enforce PreEncode in HEVC and AV1.
+In the AMF specification, HQCBR, HQVBR, and QVBR rate controls required PreAnalysis to be enabled. The AMF specification also advised that these rate controls "target improving subjective quality with the possible loss of objective quality (PSNR SSIM or VMAF)", so objective quality is expected to go down.
+
+However, there is also the rate-controlled preanalysis called PreEncode. In addition, OBS Studio does not currently enforce PreEncode in HEVC and AV1. The mechanisms on how these interact needs to be documented.
 
 ## Objective
 
@@ -59,10 +61,12 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 
 ## Significance
 
-1. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower quality output.
-2. The goal of PreAnalysis is to improve the quality of the encoded output. The results in using PreAnalysis may vary between CBR and VBR rate controls.
-3. PreAnalysis and/or PreEncode requirements for HQCBR/HQVBR/QVBR may impact overall GPU performance. Hard-coding PreAnalysis and/or PreEncode is not advisable.
-4. AV1 (at least) not hard-coding the Pre-Encode to be applied in OBS Studio encoders may be due to the poor scores and/or performance impact demonstrated.
+1. Objective quality (PSNR/SSIM/XPSNR) confirmed to go down for HQCBR and HQVBR. The expectation is **subjective quality** is improved.
+2. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower quality output.
+3. The goal of PreAnalysis is to improve the quality of the encoded output. The results in using PreAnalysis may vary between CBR and VBR rate controls.
+4. PreAnalysis and/or PreEncode requirements for HQCBR/HQVBR/QVBR may impact overall GPU performance. Hard-coding PreAnalysis and/or PreEncode is not advisable.
+5. (At least) AMD HW AV1 not hard-coding the Pre-Encode to be applied in OBS Studio encoders may be due to the poor objective scores and/or performance impact.
+6. Use of PreAnalysis and/or Pre-Encode is only advisable for GPU's that are powerful enough. Else, use rate controls as-is.
 
 ## Next Steps
 
