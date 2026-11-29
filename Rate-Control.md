@@ -16,12 +16,13 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - Windows Version: 10.0 Build 26300 (release: 26H2; revision: 10075; 64-bit)
 - OBS Studio 33.0.3 (Patched with AV1 CBR Fix)
 - Test Video: [CS2 Announcement YouTube Video](https://www.youtube.com/watch?v=nSE38xjMLqE)
-- [FFMetrics](https://github.com/fifonik/FFMetrics) with [FFmpeg](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) 8.1 static binary.
+- [FFMetrics](https://github.com/fifonik/FFMetrics) v1.9 with [FFmpeg](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) v8.1 static binary.
 
 ### Reference Configuration
 
 - Encoder: AMD HW H.264 (AVC)
-- Bitrate: 6000 Kbps
+- Rate Control: CQP
+- CQ Level: 1
 - Keyframe Interval: 0 (Auto)
 - Preset: Quality
 - Profile: high
@@ -40,18 +41,10 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 
 ### Encoder: AMD HW AV1 Results (Best to Worst)
 
-| Rate Control | PreAnalysis | Rate Control PreEncode | PSNR | SSIM | XPSNR |
-| --- | --- | --- | --- | --- | --- |
-| HQCBR | Yes | No | 26.3879 | 0.9279 | 26.9270 |
-| VBR | No | No | 24.4332 | 0.9026 | 25.2102 |
-| HQVBR | Yes | Yes | 22.0288 | 0.8666 | 23.7048 |
-| HQCBR | Yes | Yes | 21.3312 | 0.8568 | 22.4461 |
-| CBR | No | No | 19.8743 | 0.8354 | 20.0490 |
-| HQVBR | No | No | 18.8795 | 0.8237 | 17.9116 |
-| HQCBR | No | No | 19.9231 | 0.8405 | 19.5371 |
-| HQVBR | No | Yes | 19.6308 | 0.8365 | 19.0687 |
-| HQVBR | Yes | No | 19.2598 | 0.8251 | 18.9321 |
-| HQCBR | No | Yes | 18.4649 | 0.8152 | 17.2701 |
+| Rate Control | PreAnalysis | Rate Control PreEncode | PSNR | SSIM | VMAF | XPSNR |
+| --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |
+
 
 ### GPU Usage
 
