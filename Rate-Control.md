@@ -14,7 +14,7 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - CPU: AMD Ryzen AI Z2 Extreme
 - GPU: AMD Radeon(TM) 890M Graphics
 - Windows Version: 10.0 Build 26300 (release: 26H2; revision: 10075; 64-bit)
-- OBS Studio 33.0.3 (Patched with AV1 CBR Fix)
+- FFmpeg v8.1
 - Test Video: [CS2 Announcement YouTube Video](https://www.youtube.com/watch?v=nSE38xjMLqE)
 - [FFMetrics](https://github.com/fifonik/FFMetrics) v1.9 with [FFmpeg](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) v8.1 static binary.
 
@@ -28,23 +28,22 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - Profile: high
 - PreAnalysis: Off
 
+### Output Configuration
+- Encoder: FFmpeg 8.1
+- Codec: h264_amf
+
 ### Steps
 
-1. Put a static scene in Program.
-2. Setup Preview with the test video, which should reset playback to start when it goes into Program.
-3. Set the Tools > Output Timer to record 1 minute 10 seconds.
-4. Press Start in the Output Timer for recording, and wait 10 seconds.
-5. Switch the Program to the test video.
-6. Process the resulting video in FFMetrics.
+1. Convert the reference video (dynamic scene) using FFmpeg, with the necessary toggles for PreAnalysis and Pre-Encode.
+2. Process the resulting video in FFMetrics.
 
 ## Findings
 
-### Encoder: AMD HW AV1 Results (Best to Worst)
+### FFMetric Results
 
 | Rate Control | PreAnalysis | Rate Control PreEncode | PSNR | SSIM | VMAF | XPSNR |
 | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |  |
-
 
 ### GPU Usage
 
@@ -60,6 +59,10 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 4. PreAnalysis and/or PreEncode requirements for HQCBR/HQVBR/QVBR may impact overall GPU performance. Hard-coding PreAnalysis and/or PreEncode is not advisable.
 5. (At least) AMD HW AV1 not hard-coding the Pre-Encode to be applied in OBS Studio encoders may be due to the poor objective scores and/or performance impact.
 6. Use of PreAnalysis and/or Pre-Encode is only advisable for GPU's that are powerful enough. Else, use rate controls as-is.
+
+## Other Notes
+
+- In FFmpeg, when using HQCBR, HQVBR, and QVBR rate controls without *-preanalysis* enabled, it forces an error. Compared to OBS Studio, where there is no error when using those rate controls when PreAnalysis is disabled in the encoder settings.
 
 ## Next Steps
 
