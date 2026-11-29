@@ -32,6 +32,56 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - Encoder: FFmpeg 8.1
 - Codec: h264_amf
 
+#### HQCBR
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc hqcbr -b:v 6000k -preanalysis true -preencode false -filler_data true -enforce_hrd true -c:a copy h264_hqcbr-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc hqcbr -b:v 6000k -preanalysis true -preencode true -filler_data true -enforce_hrd true -c:a copy h264_hqcbr-pa+rcpe.mp4
+````
+
+#### CBR
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cbr -b:v 6000k -preanalysis false -preencode false -filler_data true -enforce_hrd true -c:a copy h264_cbr.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cbr -b:v 6000k -preanalysis true -preencode false -filler_data true -enforce_hrd true -c:a copy h264_cbr-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cbr -b:v 6000k -preanalysis true -preencode true -filler_data true -enforce_hrd true -c:a copy h264_cbr-pa+rcpe.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cbr -b:v 6000k -preanalysis false -preencode true -filler_data true -enforce_hrd true -c:a copy h264_cbr-rcpe.mp4
+````
+
+#### VBR
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_peak -b:v 6000k -preanalysis false -preencode false -enforce_hrd true -c:a copy h264_vbr.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_peak -b:v 6000k -preanalysis true -preencode false -enforce_hrd true -c:a copy h264_vbr-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_peak -b:v 6000k -preanalysis true -preencode true -enforce_hrd true -c:a copy h264_vbr-pa+rcpe.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_peak -b:v 6000k -preanalysis false -preencode true -enforce_hrd true -c:a copy h264_vbr-rcpe.mp4
+````
+
+#### HQVBR
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc hqvbr -b:v 6000k -preanalysis true -preencode false -enforce_hrd true -c:a copy h264_hqvbr-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc hqvbr -b:v 6000k -preanalysis true -preencode true -enforce_hrd true -c:a copy h264_hqvbr-pa+rcpe.mp4
+````
+
+#### VBR_LAT
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_latency -b:v 6000k -preanalysis false -preencode false -enforce_hrd true -c:a copy h264_vbrlat.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_latency -b:v 6000k -preanalysis true -preencode false -enforce_hrd true -c:a copy h264_vbrlat-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_latency -b:v 6000k -preanalysis true -preencode true -enforce_hrd true -c:a copy h264_vbrlat-pa+rcpe.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc vbr_latency -b:v 6000k -preanalysis false -preencode true -enforce_hrd true -c:a copy h264_vbrlat-rcpe.mp4
+````
+
+#### QVBR
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc qvbr -qvbr_quality_level 20 -preanalysis true -preencode false -c:a copy h264_qvbr-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc qvbr -qvbr_quality_level 20 -preanalysis true -preencode true -c:a copy h264_qvbr-pa+rcpe.mp4
+````
+
+#### CQP
+````
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -preanalysis false -preencode false -c:a copy h264_cqp.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -preanalysis true -preencode false -c:a copy h264_cqp-pa.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -preanalysis true -preencode true -c:a copy h264_cqp-pa+rcpe.mp4
+ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -preanalysis false -preencode true -c:a copy h264_cqp-rcpe.mp4
+````
+
 ### Steps
 
 1. Convert the reference video (dynamic scene) using FFmpeg, with the necessary toggles for PreAnalysis and Pre-Encode.
