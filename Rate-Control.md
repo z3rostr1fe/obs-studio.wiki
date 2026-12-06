@@ -160,18 +160,18 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 
 ## Significance
 
-1. Objective quality (PSNR/SSIM/XPSNR) confirmed to go down for QVBR, HQCBR and HQVBR. The expectation is **subjective quality** is improved.
-2. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower quality output.
-3. The goal of PreAnalysis is to improve the quality of the encoded output.
-4. PreAnalysis and/or PreEncode requirements for HQCBR/HQVBR/QVBR may impact overall GPU performance. Hard-coding PreAnalysis and/or PreEncode is not advisable.
-5. (At least) AMD HW AV1 not hard-coding the Pre-Encode to be applied in OBS Studio encoders may be due to the poor objective scores and/or performance impact.
+1. Objective quality (PSNR/SSIM/VMAF/XPSNR) confirmed to go down for QVBR, HQCBR and HQVBR. The expectation is **subjective quality** is improved.
+2. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower objective scores that may or may not necessarily fail subjective ratings.
+3. The goal of PreAnalysis is to improve the quality of the encoded output. Whenever it is enabled, it elevates the objective scores.
+4. PreAnalysis requirements for HQCBR/HQVBR/QVBR has an impact to overall GPU performance. Enabling Pre-Encode with it further impacts overall GPU performance.
+5. AMD HW AV1 not enabling the Pre-Encode property in OBS Studio by default may be due to the resulting poor objective scores and/or performance impact.
 6. Use of PreAnalysis and/or Pre-Encode is only advisable for GPU's that are powerful enough. Else, use rate controls as-is.
 
 ## Other Notes
 
 - In FFmpeg, when using HQCBR, HQVBR, and QVBR rate controls without *-preanalysis* enabled, it forces an error.
-- OBS Studio is confirmed to error out on QVBR, HQVBR, and HQCBR when Av1EnablePreAnalysis is explicitly set to "false". The default is set within the driver itself, because PreAnalysis isn't explicitly declared in the source code.
-- AV1 CQ levels use a range of 0-255, rather than 0-51. AV1 results will be slightly different from other codecs.
+- OBS Studio is confirmed to error out on QVBR, HQVBR, and HQCBR when Av1EnablePreAnalysis is explicitly set to "false". The default is set within the driver itself, because PreAnalysis isn't explicitly declared as enabled by default in the source code.
+- AV1 CQ levels use a range of 1-255, rather than 1-51. AV1 results will be slightly different from other codecs.
 
 ## Next Steps
 
