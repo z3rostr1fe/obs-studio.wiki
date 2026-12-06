@@ -161,7 +161,7 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 ## Significance
 
 1. Objective quality (PSNR/SSIM/VMAF/XPSNR) confirmed to go down for QVBR, HQCBR and HQVBR. The expectation is **subjective quality** is improved.
-2. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower objective scores that may or may not necessarily fail subjective ratings.
+2. Rate-controlled Pre-Encode's only job in CBR, VBR, and VBR_LAT is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower objective scores that may or may not necessarily fail subjective ratings.
 3. The goal of PreAnalysis is to improve the quality of the encoded output. Whenever it is enabled, it elevates the objective scores.
 4. PreAnalysis requirements for HQCBR/HQVBR/QVBR has an impact to overall GPU performance. Enabling Pre-Encode with it further impacts overall GPU performance.
 5. AMD HW AV1 not enabling the Pre-Encode property in OBS Studio by default may be due to the resulting poor objective scores and/or performance impact.
