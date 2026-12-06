@@ -15,8 +15,9 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - GPU: AMD Radeon(TM) 890M Graphics
 - Windows Version: 10.0 Build 26300 (release: 26H2; revision: 10075; 64-bit)
 - FFmpeg v8.1
-- Test Video: [CS2 Announcement YouTube Video](https://www.youtube.com/watch?v=nSE38xjMLqE)
-- [FFMetrics](https://github.com/fifonik/FFMetrics) v1.9 with [FFmpeg](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) v8.1 static binary.
+- Dynamic Test Video: [CS2 Announcement YouTube Video](https://www.youtube.com/watch?v=nSE38xjMLqE)
+- Static Reference: Test Card (from [ChaosLens](https://chaoslens.com/screen-testing-tools/display-test-card-generator/))
+- [FFMetrics](https://github.com/fifonik/FFMetrics) v1.9 with [FFmpeg](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) v8.1 static binary and VMAF v0.6.1.
 
 ### Reference Configuration
 
@@ -28,7 +29,7 @@ To determine the impacts of PreAnalysis and Rate Control PreEncode in encoder ra
 - Profile: high
 - PreAnalysis: Off
 
-### Output Configuration
+### Output Configuration (H.264)
 - Encoder: FFmpeg 8.1
 - Codec: h264_amf
 
@@ -82,18 +83,74 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -preanalysis false -preencode true -c:a copy h264_cqp-rcpe.mp4
 ````
 
+### Output Configuration (AV1)
+- Encoder: AMD HW (via a modified OBS Studio version)
+- Codec: AV1
+
+**NOTE:** FFmpeg av1_amf was not used, because it also suffered the same "CBR behaving like VBR/CQP" behavior. As a result, only static reference will be used when encoding via OBS Studio.
+
+**NOTE2:** Av1RateControlPreEncode and Av1EnablePreAnalysis were used in the AMF/FFmpeg Encoder Options. Pre-Analysis checkbox in the encoder was not used.
+
 ### Steps
 
-1. Convert the reference video (dynamic scene) using FFmpeg, with the necessary toggles for PreAnalysis and Pre-Encode.
+1. Convert the reference video (dynamic scene), with the necessary toggles for PreAnalysis and Pre-Encode.
 2. Process the resulting video in FFMetrics.
 
 ## Findings
 
-### FFMetric Results
+### FFMetric Results (h264_amf - Dynamic)
 
 | Rate Control | PreAnalysis | Rate Control PreEncode | PSNR | SSIM | VMAF | XPSNR |
 | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |
+| CQP20 | Yes | No | **48.0361** | **0.9941** | **96.8763** | 44.2405 |
+| CQP20 | Yes | Yes | **48.0361** | **0.9941** | **96.8763** | 44.2405 |
+| CQP20 | No | Yes | 48.0174 | 0.9941 | 96.8373 | **44.2478** |
+| CQP20 | No | No | 48.0174 | 0.9941 | 96.8373 | **44.2478** |
+| VBR | Yes | No | 40.8452 | 0.9795 | 88.7889 | 40.3531 |
+| VBR | Yes | Yes | 40.6935 | 0.9792 | 88.6220 | 40.2942 |
+| VBR | No | Yes | 40.5322 | 0.9779 | 88.1598 | 40.1543 |
+| CBR | Yes | No | 40.4073 | 0.9773 | 87.8641 | 40.0118 |
+| CBR | Yes | Yes | 40.3834 | 0.9771 | 87.7510 | 39.9504 |
+| VBR | No | No | 40.4708 | 0.9774 | 87.7467 | 40.0897 |
+| CBR | No | Yes | 40.0133 | 0.9753 | 86.8116 | 39.6967 |
+| VBR_LAT | Yes | No | 39.9294 | 0.9756 | 86.7854 | 39.5040 |
+| VBR_LAT | Yes | Yes | 39.9696 | 0.9756 | 86.7605 | 39.3789 |
+| CBR | No | No | 39.9123 | 0.9751 | 86.6791 | 39.6752 |
+| VBR_LAT | No | No | 39.6437 | 0.9739 | 86.0111 | 39.2676 |
+| VBR_LAT | No | Yes | 39.5539 | 0.9738 | 85.9772 | 39.1242 |
+| HQVBR | Yes | No | 39.3390 | 0.9795 | 84.8054 | 38.9105 |
+| HQVBR | Yes | Yes | 39.2339 | 0.9791 | 84.6144 | 38.8619 |
+| HQCBR | Yes | No | 38.0533 | 0.9735 | 80.8402 | 37.8545 |
+| HQCBR | Yes | Yes | ***37.9918*** | ***0.9731*** | 80.6918 | 37.8056 |
+| QVBR | Yes | Yes | 38.6317 | 0.9766 | ***80.4267*** | ***36.8066*** |
+| QVBR | Yes | No | 38.6317 | 0.9766 | ***80.4267*** | ***36.8066*** |
+
+### FFMetric Results (AMD HW AV1 - Static)
+
+| Rate Control | PreAnalysis | Rate Control PreEncode | PSNR | SSIM | VMAF | XPSNR |
+| --- | --- | --- | --- | --- | --- | --- |
+| CBR | Yes | No | 70.2755 | 1.0000 | **97.4377** | 66.9076 |
+| CQP20 | Yes | No | 72.9876 | **1.0000** | 97.4375 | **70.2750** |
+| CQP20 | Yes | Yes | **72.9876** | **1.0000** | 97.4375 | **70.2750** |
+| CBR | No | Yes | 64.6509 | 0.9998 | 97.4358 | 61.3101 |
+| CBR | Yes | Yes | 64.9904 | 0.9998 | 97.4333 | 61.6203 |
+| CBR | No | No | 68.2317 | 0.9999 | 97.4260 | 65.4418 |
+| VBR_LAT | Yes | No | 63.7129 | 0.9998 | 97.4240 | 63.0117 |
+| VBR | Yes | Yes | 64.1471 | 0.9998 | 97.4229 | 67.2104 |
+| VBR | Yes | No | 64.1434 | 0.9998 | 97.4228 | 67.2052 |
+| VBR_LAT | Yes | Yes | 61.6391 | 0.9996 | 97.4223 | 59.2091 |
+| VBR_LAT | No | Yes | 61.2737 | 0.9996 | 97.4190 | 58.8760 |
+| VBR | No | Yes | 63.2078 | 0.9998 | 97.4165 | 65.0061 |
+| VBR | No | No | 63.2051 | 0.9998 | 97.4165 | 65.0026 |
+| VBR_LAT | No | No | 63.0682 | 0.9998 | 97.4086 | 63.0353 |
+| CQP20 | No | Yes | 53.0739 | 0.9980 | 97.1826 | 50.1235 |
+| CQP20 | No | No | 53.0739 | 0.9980 | 97.1826 | 50.1235 |
+| HQCBR | Yes | No | 54.3025 | 0.9985 | 97.1753 | 52.7643 |
+| HQCBR | Yes | Yes | 54.3025 | 0.9985 | 97.1753 | 52.7643 |
+| HQVBR | Yes | No | 54.3025 | 0.9985 | 97.1753 | 52.7642 |
+| HQVBR | Yes | Yes | 54.3025 | 0.9985 | 97.1753 | 52.7642 |
+| QVBR | Yes | Yes | ***48.8055*** | ***0.9960*** | ***96.4376*** | ***47.0122*** |
+| QVBR | Yes | No | ***48.8055*** | ***0.9960*** | ***96.4376*** | ***47.0122*** |
 
 ### GPU Usage
 
@@ -103,17 +160,19 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 
 ## Significance
 
-1. Objective quality (PSNR/SSIM/XPSNR) confirmed to go down for HQCBR and HQVBR. The expectation is **subjective quality** is improved.
+1. Objective quality (PSNR/SSIM/XPSNR) confirmed to go down for QVBR, HQCBR and HQVBR. The expectation is **subjective quality** is improved.
 2. Rate-controlled Pre-Encode's only job is to make sure that the target bitrate is hit properly, with minimal overshoots. This results in a lower quality output.
-3. The goal of PreAnalysis is to improve the quality of the encoded output. The results in using PreAnalysis may vary between CBR and VBR rate controls.
+3. The goal of PreAnalysis is to improve the quality of the encoded output.
 4. PreAnalysis and/or PreEncode requirements for HQCBR/HQVBR/QVBR may impact overall GPU performance. Hard-coding PreAnalysis and/or PreEncode is not advisable.
 5. (At least) AMD HW AV1 not hard-coding the Pre-Encode to be applied in OBS Studio encoders may be due to the poor objective scores and/or performance impact.
 6. Use of PreAnalysis and/or Pre-Encode is only advisable for GPU's that are powerful enough. Else, use rate controls as-is.
 
 ## Other Notes
 
-- In FFmpeg, when using HQCBR, HQVBR, and QVBR rate controls without *-preanalysis* enabled, it forces an error. Compared to OBS Studio, where there is no error when using those rate controls when PreAnalysis is disabled in the encoder settings.
+- In FFmpeg, when using HQCBR, HQVBR, and QVBR rate controls without *-preanalysis* enabled, it forces an error.
+- OBS Studio is confirmed to error out on QVBR, HQVBR, and HQCBR when Av1EnablePreAnalysis is explicitly set to "false". The default is set within the driver itself, because PreAnalysis isn't explicitly declared in the source code.
+- AV1 CQ levels use a range of 0-255, rather than 0-51. AV1 results will be slightly different from other codecs.
 
 ## Next Steps
 
-- Further testing and validation necessary.
+- Further testing and validation can be conducted in future studies.
