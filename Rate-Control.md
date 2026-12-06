@@ -171,7 +171,7 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 
 - In FFmpeg, when using HQCBR, HQVBR, and QVBR rate controls without *-preanalysis* enabled, it forces an error.
 - OBS Studio is confirmed to error out on QVBR, HQVBR, and HQCBR when Av1EnablePreAnalysis is explicitly set to "false". The default is set within the driver itself, because PreAnalysis isn't explicitly declared as enabled by default in the source code.
-- AV1 CQ levels use a range of 1-255, rather than 1-51. AV1 results will be slightly different from other codecs.
+- AV1 CQ levels use a range of 1-255 (mapped as 1-63 within OBS Studio CQ Levels), rather than 1-51. AV1 results will be slightly different from other codecs.
 - In the h264_amf encoder of FFmpeg v8.1, HQCBR and HQVBR were affected by the Av1RateControlPreEncode setting enabled, for some reason. Pre-Encode, by design, was only supposed to be applied in CBR, VBR, and VBR_LAT.
 
 ## Next Steps
