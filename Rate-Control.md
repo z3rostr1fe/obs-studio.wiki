@@ -175,4 +175,4 @@ ffmpeg -i .\Ref\H264_CQP1.mp4 -c:v h264_amf -rc cqp -qp_i 20 -qp_p 20 -qp_b 20 -
 
 ## Next Steps
 
-- Further testing and validation can be conducted in future studies.
+- Further testing and validation can be conducted in future studies regarding dynamic content on AV1 encoding.
