@@ -20,6 +20,7 @@ This fork requires building from source. No binary releases will be provided.
 | --- | --- |
 | [feature/rtmp-hqcbr-support](https://github.com/z3rostr1fe/obs-studio/tree/feature/rtmp-hqcbr-support) | RTMP/RTMP clamps rate control to only use CBR. However, AMD AMF offers HQCBR. This patch addresses that, and potentially future CBR-family rate controls. |
 | [feature/ui-rtmp-cbr-warning](https://github.com/z3rostr1fe/obs-studio/tree/feature/ui-rtmp-cbr-warning) | To ensure that the user is aware of the current implementation for RTMP services, a warning is added in the "Service Recommendations" regarding CBR-only being enforced by RTMP/RTMP streaming. |
+| [feature/amd-hw-rc-preanalysis-compliance](https://github.com/z3rostr1fe/obs-studio/tree/feature/amd-hw-rc-preanalysis-compliance) | Pre-Analysis is always enabled for HQCBR, HQVBR, and QVBR. This patch makes it visible in the UI, and locks it in. |
 
 ## External Patches
 
